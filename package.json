@@ -1,0 +1,36 @@
+{
+  "name": "rooflet",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "vitest run",
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "test:watch": "vitest --watch"
+  },
+  "keywords": [],
+  "author": "moorlex",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@scarlab-icons/js": "^3.2.0",
+    "manifold-3d": "^3.5.5",
+    "simplex-noise": "^4.0.3",
+    "three": "^0.187.0",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@scarlab-icons/unplugin": "^3.2.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/three": "~0.186.0",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.4",
+    "vitest": "^3.2.7",
+    "vue-tsc": "^3.3.14"
+  },
+  "private": true
+}

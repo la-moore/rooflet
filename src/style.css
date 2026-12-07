@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #ffffff;
+  --color-ink: #1f2a27;
+  --color-muted: #6b7570;
+  --color-line: #e5e7e3;
+  --color-green: #3f6f5f;
+  --color-green-dark: #2f574a;
+  --color-lime: #e9f1ec;
+  --color-stage: #e4eae0;
+  --color-accent: #b86248;
+  --color-danger: #b4432f;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html, body { @apply h-full; }
+  body { @apply overflow-hidden bg-stage font-sans text-sm text-ink antialiased; }
+  button { @apply cursor-pointer; }
+  button:disabled { @apply cursor-default opacity-40; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-green; }
+}
+
+@layer components {
+  /* Floating surface over the 3D stage. */
+  .cloud {
+    @apply rounded-xl bg-white/90 shadow-lg ring-1 shadow-ink/5 ring-ink/8 backdrop-blur-md;
+  }
+  .toolbar { @apply flex h-12 items-center gap-1 px-1.5; }
+
+  .btn {
+    @apply inline-flex h-9 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium whitespace-nowrap text-ink transition-colors;
+  }
+  .btn:not(:disabled):hover { @apply bg-ink/5; }
+  .btn[aria-expanded=true] { @apply bg-lime text-green-dark hover:bg-lime; }
+  .btn-icon { @apply w-9 px-0; }
+  .btn-sm { @apply h-7 rounded-md px-2.5 text-xs; }
+  .btn-outline { @apply bg-white shadow-xs ring-1 ring-ink/12 ring-inset; }
+  .btn-outline:not(:disabled):hover { @apply bg-ink/3; }
+  .btn-primary { @apply bg-green text-white shadow-xs; }
+  .btn-primary:not(:disabled):hover { @apply bg-green-dark; }
+  .divider { @apply mx-1 h-5 w-px bg-ink/10; }
+
+  /* Segmented control. */
+  .segmented { @apply flex rounded-lg bg-ink/5 p-0.5; }
+  .segmented > button { @apply h-8 rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted transition; }
+  .segmented > button:hover { @apply text-ink; }
+  .segmented > button.active { @apply bg-white text-ink shadow-xs ring-1 ring-ink/8; }
+
+  .drawer {
+    @apply fixed top-[4.25rem] z-30 flex max-h-[calc(100dvh-9.25rem)] w-[min(360px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl bg-white shadow-xl ring-1 shadow-ink/10 ring-ink/8 transition duration-200 ease-out;
+  }
+  .drawer[data-side=left] { @apply left-3; }
+  .drawer[data-side=right] { @apply right-3; }
+  .drawer:not(.open) { @apply pointer-events-none -translate-y-2 opacity-0; }
+  .drawer-head { @apply flex shrink-0 items-center justify-between gap-2 border-b border-line py-2 pr-2 pl-5; }
+  .drawer-head h2 { @apply text-base font-semibold; }
+  .drawer-body { @apply flex-1 space-y-6 overflow-y-auto px-5 py-5; }
+
+  .group-title { @apply mb-3 text-xs font-semibold tracking-wide text-muted uppercase; }
+  .hint { @apply text-sm text-muted; }
+  .label { @apply flex items-center justify-between text-sm font-medium; }
+  .label output { @apply text-sm font-normal text-muted tabular-nums; }
+  .field {
+    @apply block w-full min-w-0 rounded-lg bg-white px-3 py-1.5 text-sm text-ink outline-1 -outline-offset-1 outline-ink/15 placeholder:text-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-green;
+  }
+
+  /* Range slider. */
+  .slider {
+    @apply h-5 w-full cursor-pointer appearance-none bg-transparent;
+  }
+  .slider::-webkit-slider-runnable-track {
+    @apply h-1.5 rounded-full;
+    background: linear-gradient(to right, var(--color-green) var(--fill, 0%), --alpha(var(--color-ink) / 10%) var(--fill, 0%));
+  }
+  .slider::-moz-range-track { @apply h-1.5 rounded-full bg-ink/10; }
+  .slider::-moz-range-progress { @apply h-1.5 rounded-full bg-green; }
+  .slider::-webkit-slider-thumb {
+    @apply -mt-[5px] size-4 appearance-none rounded-full border-2 border-green bg-white shadow-sm;
+  }
+  .slider::-moz-range-thumb { @apply size-3 rounded-full border-2 border-green bg-white shadow-sm; }
+  .slider:focus-visible { @apply outline-none; }
+  .slider:focus-visible::-webkit-slider-thumb { @apply ring-4 ring-green/20; }
+
+  .toast { @apply px-4 py-2 text-sm font-medium; }
+}
