@@ -4,6 +4,7 @@ import { startEditor } from './app.ts';
 import { createEditorState } from './editorState.ts';
 import { locale, t, type Locale } from './i18n.ts';
 import lamooreLogo from './assets/lamoore.svg?raw';
+import telegramIcon from './assets/telegram.svg?raw';
 import roofletLogo from './assets/rooflet.svg?raw';
 import AppIcon from './components/AppIcon.vue';
 import FinishSettings from './components/FinishSettings.vue';
@@ -165,6 +166,10 @@ onUnmounted(() => {
       <a href="https://la-moore.ru" target="_blank" rel="noopener" aria-label="La Moore"
         class="flex h-5 mx-2 items-center rounded-lg text-ink/70 transition-colors hover:text-ink [&>svg]:h-full [&>svg]:w-auto"
         v-html="lamooreLogo"></a>
+      <a href="https://t.me/lamoore_studio" target="_blank" rel="noopener"
+        :aria-label="t('Напишите нам в Telegram')" :title="t('Напишите нам в Telegram')"
+        class="flex size-5 items-center rounded-lg text-ink/70 transition-colors hover:text-ink [&>svg]:size-full"
+        v-html="telegramIcon"></a>
     </div>
 
     <div class="pointer-events-none fixed bottom-[4.75rem] left-1/2 z-40 flex -translate-x-1/2 flex-col items-center gap-2">

@@ -29,6 +29,7 @@ if (typeof document !== 'undefined') {
 const en: Record<string, string> = {
   // App shell
   'Панели настроек': 'Settings panels',
+  'Напишите нам в Telegram': 'Write to us on Telegram',
   'Участок': 'Lot',
   'Участок и область печати': 'Lot and print area',
   'Отделка': 'Finish',
